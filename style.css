@@ -14,7 +14,7 @@ body {
     rgba(23, 29, 1, 0.809), black 90%
 );
 	height: 100vh;
-	text-shadow: 0 0 5px #C8C8C8;
+text-shadow: 0 0 5px var(--border);
 }
 
 /* terminal scanner lines */
@@ -132,6 +132,41 @@ body::after {
 	text-decoration: none;
 	font-size: 1rem;
 	font-weight: bold;
+	transition: all 0.2s ease;
+}
+
+.link::before {
+	opacity: 0.5;
+}
+
+.link .typed {
+	display: inline-block;
+	overflow: hidden;
+	white-space: nowrap;
+	width: calc(var(--chars) * 1ch);
+	vertical-align: bottom;
+}
+
+.link:hover {
+	background-color: var(--border);
+	color: #04020f;
+	text-shadow: none;
+	box-shadow: 0 0 10px var(--border);
+}
+
+.link:hover .typed {
+	animation: typing-link 0.7s steps(var(--chars));
+}
+
+@keyframes typing-link {
+	from { width: 0; }
+	to { width: calc(var(--chars) * 1ch); }
+}
+
+.link:hover::after {
+	content: "_";
+	margin-left: 2px;
+	animation: blink 0.8s steps(1) infinite;
 }
 
 #proker {
@@ -145,6 +180,8 @@ body::after {
 	text-align: center;
 	font-size: 1.3rem;
 }
+
+
 
 .footer a {
 	text-decoration: none;
@@ -160,3 +197,9 @@ body::after {
 	margin-bottom: 40px;
 }
 
+.media:hover {
+	background-color: var(--border);
+	color: #04020f;
+	text-shadow: none;
+	box-shadow: 0 0 10px var(--border);
+}
