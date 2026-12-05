@@ -82,16 +82,16 @@ body::after {
 }
 
 #userPhoto {
-	width: 96px;
-	height: 96px;
+	width: 150px;
+	height: 150px;
 	display: block;
 	margin: 35px auto 20px;
-	border: 4px solid var(--border);
+	border: 6px solid var(--border);
 }
 
 /* 頭貼邊框 */
 .photo-frame {
-	width: 96px;
+	width: 150px;
 	margin: 35px auto 20px;
 	position: relative;
 }
@@ -100,25 +100,25 @@ body::after {
 .photo-frame::after {
 	content: "";
 	position: absolute;
-	width: 70px;
-	height: 70px;
+	width: 100px;
+	height: 100px;
 	pointer-events: none;
 	z-index: 1;
 }
 
 .photo-frame::before {
-	top: -8px;
-	right: -8px;
-	border-top: 3px solid var(--border);
-	border-right: 3px solid var(--border);
+	top: -10px;
+	right: -10px;
+	border-top: 4px solid var(--border);
+	border-right: 4px solid var(--border);
 	border-radius: 3px;
 }
 
 .photo-frame::after {
-	bottom: -8px;
-	left: -8px;
-	border-bottom: 3px solid var(--border);
-	border-left: 3px solid var(--border);
+	bottom: -10px;
+	left: -10px;
+	border-bottom: 4px solid var(--border);
+	border-left: 4px solid var(--border);
 	border-radius: 3px;
 }
 
@@ -127,42 +127,52 @@ body::after {
 .photo-frame::after,
 #userPhoto::before,
 #userPhoto::after {
-	transition: all 0.5s ease;
+	transition: all 0.4s ease-out;
 }
 
 .photo-frame:hover::before {
-	top: -12px;
-	right: -12px;
+	top: -15px;
+	right: -15px;
 }
 
 .photo-frame:hover::after {
-	bottom: -12px;
-	left: -12px;
+	bottom: -15px;
+	left: -15px;
 }
 
 .photo-frame:hover #userPhoto::before {
-	top: -12px;
-	left: -12px;
+	top: -15px;
+	left: -15px;
 }
 
 .photo-frame:hover #userPhoto::after {
-	bottom: -12px;
-	right: -12px;
+	bottom: -15px;
+	right: -15px;
 }
 
 .photo-frame:hover #userPhoto {
 	box-shadow: 0 0 10px var(--color-warning);
-	filter: grayscale(0) contrast(1.2);
+	filter: grayscale(0) contrast(1.1);
+}
+/* 頭貼 hover 時的動畫 */
+.photo-frame:hover #userPhoto {
+	animation: photo-glitch 0.5s steps(1) 1;
 }
 
+@keyframes photo-glitch {
+	0% { clip-path: inset(0 0 0 0); transform: translate(0); }
+	25% { clip-path: inset(10% 0 60% 0); transform: translate(-3px, 0); }
+	50% { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
+	75% { clip-path: inset(30% 0 30% 0); transform: translate(-2px, 0); }
+	100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+/* 頭貼調整 */
 #userPhoto {
 	animation: frame-pulse 2.5s ease-in-out infinite;
 }
 
 #userPhoto {
-	width: 96px;
-	height: 96px;
-	display: block;
 	margin: 0;
 	border: none;
 	position: relative;
@@ -214,7 +224,7 @@ body::after {
 	white-space: nowrap;
 	width: 0;
 	vertical-align: bottom;
-	animation: typing 1.6s steps(9) forwards;
+	animation: typing 1.4s steps(9) forwards;
 }
 
 @keyframes typing {
@@ -316,7 +326,7 @@ body::after {
 	box-shadow: 0 0 10px var(--border);
 }
 
-.footer {
+.description {
 	color: #fff;
 	font-family: var(--font);
 	text-align: center;
