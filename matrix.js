@@ -51,7 +51,12 @@ let state = {
 	cwd: [],
 	history: [],
 	historyIndex: -1,
+	// 記錄密碼模式狀態
+	passwordMode: false,
+	passwordTarget: null, // 密碼通過後要 cd 進去的資料夾名稱
 };
+// 我的生日。(你不應該看這邊的 >:(
+const SECRET_PASSWORD = "1101";
 
 function resize() {
 	width = canvas.width = window.innerWidth;
@@ -115,8 +120,18 @@ function runCommand(raw) {
 			if (arg === '..') { state.cwd.pop(); break; }
 			const node = getNode(state.cwd);
 			const target = node.children && node.children[arg];
-			if (target && target.type === 'dir') state.cwd.push(arg);
-			else pushOutput(`cd: ${arg}: No such directory`, '#ff4f4f');
+			if (!target || target.type !== 'dir') {
+				pushOutput(`cd: ${arg}: No such directory`, '#ff4f4f');
+				break;
+			}
+			if (arg === '.secrets') {
+				state.passwordMode = true;
+				state.passwordTarget = arg;
+				pushOutput('Password required to access this directory.', THEME);
+				pushOutput('Hint: 密碼是我的生日', '#a0a0a0');
+				break;
+			}
+			state.cwd.push(arg);
 			break;
 		}
 		case 'cat': {
@@ -174,6 +189,27 @@ function runCommand(raw) {
 
 /* ---------- 鍵盤輸入 ---------- */
 window.addEventListener('keydown', (e) => {
+	if (state.passwordMode) {
+	if (e.key === 'Enter') {
+		e.preventDefault();
+		if (state.input === SECRET_PASSWORD) {
+			state.cwd.push(state.passwordTarget);
+			pushOutput('Access granted.', '#4fff4f');
+		} else {
+			pushOutput('Access denied: incorrect password.', '#ff4f4f');
+		}
+		state.input = '';
+		state.passwordMode = false;
+		state.passwordTarget = null;
+	} else if (e.key === 'Backspace') {
+		e.preventDefault();
+		state.input = state.input.slice(0, -1);
+	} else if (e.key.length === 1) {
+		e.preventDefault();
+		state.input += e.key;
+	}
+	return; // 密碼模式下不往下跑原本的指令輸入邏輯
+}
 	// 如果使用者正用 Tab 聚焦到頁面上真正的連結/元素，不要攔截鍵盤，避免破壞可及性
 	if (document.activeElement && document.activeElement !== document.body) return;
 	if (state.mode !== 'ready') return;
@@ -237,8 +273,11 @@ function draw() {
 
 	if (state.mode === 'ready') {
 		const blink = Math.sin(Date.now() / 300) > 0;
-		const promptText = `guest@mike:${promptPath()}$ ${state.input}`;
-		ctx.fillStyle = THEME;
+		const masked = '*'.repeat(state.input.length);
+		const promptText = state.passwordMode
+			? `Password: ${masked}`
+			: `guest@mike:${promptPath()}$ ${state.input}`;
+		ctx.fillStyle = state.passwordMode ? '#ff4f4f' : THEME;
 		ctx.fillText(promptText, 16, y);
 		if (blink) {
 			const w = ctx.measureText(promptText).width;
@@ -248,5 +287,7 @@ function draw() {
 
 	requestAnimationFrame(draw);
 }
+
+draw();
 
 draw();
