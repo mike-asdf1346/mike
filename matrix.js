@@ -10,19 +10,21 @@ const THEME = "#fff702";
 const fs = {
 	type: 'dir',
 	children: {
-		'about.txt': { type: 'file', content: ["Hi, I'm Mike Tsai.", "This is a simulated terminal running entirely in your browser.", "Type 'help' to see available commands."] },
-		'skills.txt': { type: 'file', content: ["JavaScript / Python / Linux / Networking / Web Dev"] },
+		'about.txt': { type: 'file', content: ["Hi, I'm Mike Tsai.", "這個似乎是一個虛擬的 linux 系統...", "Type 'help' to see available commands."] },
+		'skills.txt': { type: 'file', content: ["front-end / Python / Linux / Networking / Cybersecurity"] },
 		'projects': {
 			type: 'dir',
 			children: {
-				'bio-link': { type: 'file', content: ["A cyberpunk-themed link-in-bio site.", "You are looking at it right now."] },
-				'readme.md': { type: 'file', content: ["# Projects", "Run `cat <filename>` to view details."] }
+				'bio-link': { type: 'file', content: ["A cyberpunk-themed + therminal-themed link-in-bio site.", "You are looking at it right now."] },
+				'readme.md': { type: 'file', content: ["# Projects", "Run `cat <filename>` to view details."] },
+				'huh.md': { type: 'file', content: ["我紫禁城拉"] },
+				'help.md': { type: 'file', content: ["there must be a 'secrets' file hidden somewhere"] },
 			}
 		},
 		'.secrets': {
 			type: 'dir',
 			children: {
-				'flag.txt': { type: 'file', content: ["CTF{you_found_the_hidden_directory}"] }
+				'flag.txt': { type: 'file', content: ["MT{how_did_you_find_this}"] }
 			}
 		}
 	}
