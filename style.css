@@ -221,5 +221,11 @@ body::after {
 	box-shadow: 0 0 10px var(--border);
 }
 
+.footer {
+	color: #fff;
+	font-family: var(--font);
+	text-align: center;
+	font-size: 1rem;
+}
 /* cyberpunk section */
 /* text Jitter */
