@@ -39,7 +39,7 @@
 body {
 	background-color: #000000;
 	background-image: radial-gradient(
-    rgba(25, 33, 1, 0.809), black 90%
+    rgba(43, 51, 0, 0.834), black 70%
 );
 	height: 100vh;
 text-shadow: 0 0 5px var(--border);
@@ -75,7 +75,7 @@ body::after {
 	to { background-position: 0 4px; }
 }
 
-/* 滑鼠選取 */
+/* 滑鼠選取顏色 */
 ::selection {
 	background: #0800ff;
 	text-shadow: none;
@@ -119,7 +119,7 @@ body::after {
 	white-space: nowrap;
 	width: 0;
 	vertical-align: bottom;
-	animation: typing 2s steps(9) forwards;
+	animation: typing 1.6s steps(9) forwards;
 }
 
 @keyframes typing {
@@ -132,7 +132,7 @@ body::after {
 }
 
 #links {
-	max-width: 675px;
+	max-width: 635px;
 	width: auto;
 	display: block;
 	margin: 27px auto;
@@ -143,9 +143,9 @@ body::after {
 		margin-left: 3%;
 		margin-right: 3%;
 	}
-	.night_mode {
+	/* .night_mode {
 		margin-right: 40%;
-	}
+	} */
 }
 
 .link {
@@ -154,8 +154,8 @@ body::after {
 	color: #fff;
 	font-family: mod;
 	text-align: center;
-	margin-bottom: 20px;
-	padding: 17px;
+	margin-bottom: 40px;
+	padding: 23px;
 	border: 4px solid var(--border);
 	text-decoration: none;
 	font-size: 1.5rem;
