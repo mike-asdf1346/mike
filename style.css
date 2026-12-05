@@ -1,17 +1,45 @@
-/* Style Settings */
+/* import some fonts */
+@font-face {
+	font-family: lighton; 
+	src: url(/fonts/LIGHTON.woff); 
+}
 
-/* @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap'); */
+@font-face {
+	font-family: sddy; 
+	src: url(/fonts/Sddystopiandemo-GO7xa.otf); 
+}
+
+@font-face {
+	font-family: sotch; 
+	src: url(/fonts/SotechRegular-vn1p4.ttf); 
+}
+
+@font-face {
+	font-family: mod; 
+	src: url(/fonts/Modeseven-L3n5.ttf); 
+}
+
+@import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
 :root {
 	--font: 'Cascadia Code', 'Courier New', monospace;
 	--link-bg: #04020f;
 	--border: #fff702;
+
+	/* Glitch Colors - for chromatic aberration */
+    --glitch-red: #ff4757;
+    --glitch-cyan: #00d9ff;
+
+    /* Extended palette for variety */
+    --color-pink: #ff6b9d;
+    --color-success: #00ff87;
+    --color-warning: #fffa65;
 }
 
 
 body {
-	background-color: #04020f;
+	background-color: #000000;
 	background-image: radial-gradient(
-    rgba(23, 29, 1, 0.809), black 90%
+    rgba(25, 33, 1, 0.809), black 90%
 );
 	height: 100vh;
 text-shadow: 0 0 5px var(--border);
@@ -63,13 +91,13 @@ body::after {
 
 #userName {
 	color: white;
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.25;
-	display: block;
+	font-size: 2.5rem;
 	font-family: var(--font);
+	font-weight: 600;
+	line-height: 2.25;
+	display: block;
 	width: 100%;
-	opacity: 0.9;
+	/* opacity: 0.9; */
 	text-align: center;
 	text-decoration: none;
 }
@@ -124,14 +152,14 @@ body::after {
 	display: block;
 	/* background-color: var(--link-bg); */
 	color: #fff;
-	font-family: var(--font);
+	font-family: mod;
 	text-align: center;
 	margin-bottom: 20px;
 	padding: 17px;
 	border: 4px solid var(--border);
 	text-decoration: none;
-	font-size: 1rem;
-	font-weight: bold;
+	font-size: 1.5rem;
+	font-weight: 600;
 	transition: all 0.2s ease;
 }
 
@@ -176,17 +204,6 @@ body::after {
 	margin: 27px auto;
 }
 
-.footer {
-	text-align: center;
-	font-size: 1.3rem;
-}
-
-
-
-.footer a {
-	text-decoration: none;
-}
-
 .media {
 	/* background: var(--link-bg); */
 	width: 38px;
@@ -203,3 +220,6 @@ body::after {
 	text-shadow: none;
 	box-shadow: 0 0 10px var(--border);
 }
+
+/* cyberpunk section */
+/* text Jitter */
