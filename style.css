@@ -202,7 +202,7 @@ body::after {
 	border-bottom: 3px solid var(--border);
 	border-right: 3px solid var(--border);
 }
-
+/* 調整姓名 */
 #userName {
 	color: white;
 	font-size: 2.5rem;
@@ -266,7 +266,7 @@ body::after {
 	display: block;
 	/* background-color: var(--link-bg); */
 	color: #fff;
-	font-family: mod;
+	font-family: var(--font);
 	text-align: center;
 	margin-bottom: 40px;
 	padding: 23px;
