@@ -18,7 +18,7 @@ const fs = {
 				'bio-link.md': { type: 'file', content: ["A cyberpunk-themed + therminal-themed link-in-bio site.", "You are looking at it right now."] },
 				'readme.md': { type: 'file', content: ["# Projects", "Run `cat <filename>` to view details."] },
 				'huh.md': { type: 'file', content: ["我紫禁城拉"] },
-				'help.md': { type: 'file', content: ["there must be a 'secrets' folder hidden somewhere"] },
+				'help.md': { type: 'file', content: ["there must be a folder called 'secrets' hidden somewhere"] },
 			}
 		},
 		'.secrets': {
