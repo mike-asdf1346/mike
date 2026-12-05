@@ -2,7 +2,7 @@
 
 /* @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap'); */
 :root {
-	--font: 'monospace' 'Cascadia Code', 'Courier New', monospace;
+	--font: 'Cascadia Code', 'Courier New', monospace;
 	--link-bg: #04020f;
 	--border: #fff702;
 }
