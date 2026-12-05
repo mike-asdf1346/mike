@@ -10,15 +10,15 @@ const THEME = "#fff702";
 const fs = {
 	type: 'dir',
 	children: {
-		'about.txt': { type: 'file', content: ["Hi, I'm Mike Tsai.", "這個似乎是一個虛擬的 linux 系統...", "Type 'help' to see available commands."] },
+		'about.txt': { type: 'file', content: ["Hi, I'm Mike Tsai.", "這似乎是一個虛擬的 linux 系統...", "Type 'help' to see available commands."] },
 		'skills.txt': { type: 'file', content: ["front-end / Python / Linux / Networking / Cybersecurity"] },
 		'projects': {
 			type: 'dir',
 			children: {
-				'bio-link': { type: 'file', content: ["A cyberpunk-themed + therminal-themed link-in-bio site.", "You are looking at it right now."] },
+				'bio-link.md': { type: 'file', content: ["A cyberpunk-themed + therminal-themed link-in-bio site.", "You are looking at it right now."] },
 				'readme.md': { type: 'file', content: ["# Projects", "Run `cat <filename>` to view details."] },
 				'huh.md': { type: 'file', content: ["我紫禁城拉"] },
-				'help.md': { type: 'file', content: ["there must be a 'secrets' file hidden somewhere"] },
+				'help.md': { type: 'file', content: ["there must be a 'secrets' folder hidden somewhere"] },
 			}
 		},
 		'.secrets': {
@@ -128,7 +128,7 @@ function runCommand(raw) {
 				state.passwordMode = true;
 				state.passwordTarget = arg;
 				pushOutput('Password required to access this directory.', THEME);
-				pushOutput('Hint: 密碼是我的生日', '#a0a0a0');
+				pushOutput('Hint: 你知道我的生日嗎?', '#a0a0a0');
 				break;
 			}
 			state.cwd.push(arg);
