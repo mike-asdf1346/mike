@@ -183,7 +183,7 @@ body::after {
 }
 
 .link:hover .typed {
-	animation: typing-link 0.7s steps(var(--chars));
+	animation: typing-link 0.5s steps(var(--chars));
 }
 
 @keyframes typing-link {
