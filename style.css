@@ -244,8 +244,8 @@ body::after {
 
 @media only screen and (max-width: 700px) {
 	#links {
-		margin-left: 3%;
-		margin-right: 3%;
+		width: calc(100% - 32px);
+		margin: 27px auto;
 	}
 	/* .night_mode {
 		margin-right: 40%;
@@ -254,6 +254,8 @@ body::after {
 
 .link {
 	display: block;
+	box-sizing: border-box;
+	width: 100%;
 	/* background-color: var(--link-bg); */
 	color: #fff;
 	font-family: var(--font);
@@ -364,12 +366,10 @@ body {
     }
 
     #links {
-        width: calc(100% - 32px);
         margin: 20px auto;
     }
 
     .link {
-        box-sizing: border-box;
         margin-bottom: 24px;
         padding: 18px 12px;
         font-size: clamp(1.125rem, 5.5vw, 1.5rem);
