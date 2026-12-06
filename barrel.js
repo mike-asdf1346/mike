@@ -2,6 +2,7 @@
     const K = 0.05;  // 變形強度
     const S = 1;  // 縮放，越小邊緣黑邊越少，但中央放大越多
     const crt = document.getElementById('crt-content');
+    const mobileQuery = window.matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)');
 
     let holder = document.getElementById('barrel-svg');
     if (!holder) {
@@ -12,6 +13,12 @@
     }
 
     function build() {
+        if (mobileQuery.matches) {
+            crt.style.removeProperty('filter');
+            holder.innerHTML = '';
+            return;
+        }
+
         const W = crt.clientWidth;
         const H = Math.max(crt.scrollHeight, window.innerHeight);
         const w = Math.round(W / 2), h = Math.round(H / 2); // 位移圖用一半解析度即可
