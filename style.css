@@ -362,7 +362,53 @@ body {
     min-height: 100%;
 }
 
+.profile-header {
+    position: relative;
+    height: 320px;
+}
+
+.profile-cover {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 635px;
+    height: clamp(20px, 25vh, 220px);
+    border: 3px solid var(--border);
+    background-color: rgba(4, 2, 15, 0.75);
+    background-image:
+        linear-gradient(rgba(4, 2, 15, 0.15), rgba(4, 2, 15, 0.15)),
+        url("https://media.discordapp.net/attachments/1559757454101712966/1576313915074412735/1297318.jpg?ex=6b165b7b&is=6b1509fb&hm=f4a640dc673e520be9364ecc45f84c5ab3d038a6ad379792e48cf1ad7f5076a1&format=webp&width=2048&height=878");
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-sizing: border-box;
+}
+
+.profile-header > .photo-frame {
+    position: absolute;
+    top: 169px;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+}
+
 @media only screen and (max-width: 480px) {
+    .profile-header {
+        height: 278px;
+    }
+
+    .profile-cover {
+        top: 12px;
+        width: calc(100% - 24px);
+        height: clamp(120px, 28vh, 170px);
+    }
+
+    .profile-header > .photo-frame {
+        top: 127px;
+    }
+
     #userName {
         font-size: clamp(1.5rem, 8vw, 2rem);
         line-height: 1.8;
