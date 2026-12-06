@@ -1,6 +1,6 @@
 (() => {
     const K = 0.05;  // 變形強度
-    const S = 1;  // 縮放，越小邊緣黑邊越少，但中央放大越多
+    const S = 0.997;  // 縮放，越小邊緣黑邊越少，但中央放大越多
     const crt = document.getElementById('crt-content');
     const mobileQuery = window.matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)');
 
