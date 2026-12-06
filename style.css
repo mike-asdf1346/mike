@@ -48,7 +48,7 @@
 body {
 	background-color: #000000;
 	background-image: radial-gradient(
-    rgba(43, 51, 0, 0.834), black 70%
+    rgba(54, 59, 24, 0.81), black 70%
 );
 	height: 100vh;
 text-shadow: 0 0 5px var(--border);
@@ -341,5 +341,21 @@ body::after {
 	text-align: center;
 	font-size: 1rem;
 }
-/* cyberpunk section */
-/* text Jitter */
+
+/* #mouse-filter {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	pointer-events: none;
+	z-index: 9000;
+	background: radial-gradient(
+		circle 450px at var(--mx, 50%) var(--my, 50%),
+		rgba(255, 247, 2, 0.093),
+		rgba(0, 0, 0, 0.314) 60%,
+		rgba(0, 0, 0, 0.117) 100%
+	);
+	transition: background 0.8s ease-out;
+} */
+
