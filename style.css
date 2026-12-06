@@ -364,12 +364,12 @@ body {
 
 .profile-header {
     position: relative;
-    height: 320px;
+    height: 350px;
 }
 
 .profile-cover {
     position: absolute;
-    top: -10px;
+    top: 20px;
     left: 50%;
     transform: translateX(-50%);
     width: calc(100% - 32px);
