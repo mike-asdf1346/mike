@@ -23,7 +23,7 @@
 :root {
 	--font: 'Cascadia Code', 'Courier New', monospace;
 	--link-bg: #04020f;
-	--border: #fff702;
+	--border: #fbf31c;
 
 	/* Glitch Colors - for chromatic aberration */
     --glitch-red: #ff4757;
@@ -33,6 +33,9 @@
     --color-pink: #ff6b9d;
     --color-success: #00ff87;
     --color-warning: #fffa65;
+
+	/* photo-frame extend range */
+	--extend: -20px;
 }
 
 body {
@@ -130,13 +133,13 @@ body::after {
 }
 
 .photo-frame:hover::before {
-	top: -15px;
-	right: -15px;
+	top: var(--extend);
+	right: var(--extend);
 }
 
 .photo-frame:hover::after {
-	bottom: -15px;
-	left: -15px;
+	bottom: var(--extend);
+	left: var(--extend);
 }
 
 .photo-frame:hover #userPhoto::before {
@@ -150,12 +153,12 @@ body::after {
 }
 
 .photo-frame:hover #userPhoto {
-	box-shadow: 0 0 10px var(--color-warning);
-	filter: grayscale(0) contrast(1.1);
+	box-shadow: 0 0 17px rgba(223, 212, 101, 0.693);
+	filter: grayscale(0) contrast(1.2);
 }
 /* 頭貼 hover 時的動畫 */
 .photo-frame:hover #userPhoto {
-	animation: photo-glitch 0.5s steps(1) 1;
+	animation: photo-glitch 0.4s steps(1) 1;
 }
 
 @keyframes photo-glitch {
@@ -195,7 +198,7 @@ body::after {
 /* 調整姓名 */
 #userName {
 	color: white;
-	font-size: 2.5rem;
+	font-size: 2.8rem;
 	font-family: var(--font);
 	font-weight: 600;
 	line-height: 2.25;
@@ -223,7 +226,7 @@ body::after {
 	white-space: nowrap;
 	width: 0;
 	vertical-align: bottom;
-	animation: typing 1.4s steps(9) forwards;
+	animation: typing 1.8s steps(9) forwards;
 }
 
 @keyframes typing {
