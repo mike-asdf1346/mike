@@ -35,16 +35,6 @@
     --color-warning: #fffa65;
 }
 
-#matrix-bg {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100vw;
-	height: 100vh;
-	z-index: -1;
-	background: transparent;
-}
-
 body {
 	background-color: #000000;
 	background-image: radial-gradient(
@@ -268,13 +258,13 @@ body::after {
 	color: #fff;
 	font-family: var(--font);
 	text-align: center;
-	margin-bottom: 40px;
-	padding: 23px;
+	margin-bottom: 50px;
+	padding: 35px;
 	border: 4px solid var(--border);
 	border-radius: 2px;
 	text-decoration: none;
-	font-size: 1.5rem;
-	font-weight: 600;
+	font-size: 2rem;
+	font-weight: 640;
 	transition: all 0.2s ease;
 }
 
@@ -341,6 +331,23 @@ body::after {
 	font-family: var(--font);
 	text-align: center;
 	font-size: 1rem;
+}
+
+html { background: #000; }
+
+body {
+    background: none;      /* 原本的漸層搬到 #crt */
+    margin: 0;
+    height: 100vh;
+    text-shadow: 0 0 5px var(--border);
+}
+
+#crt {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    background-color: #000;
+    background-image: radial-gradient(rgba(54, 59, 24, 0.81), black 70%);
 }
 
 /* #mouse-filter {
