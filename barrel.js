@@ -1,7 +1,7 @@
 (() => {
     const K = 0.05;  // 變形強度
     const S = 1;  // 縮放，越小邊緣黑邊越少，但中央放大越多
-    const crt = document.getElementById('crt');
+    const crt = document.getElementById('crt-content');
 
     let holder = document.getElementById('barrel-svg');
     if (!holder) {
@@ -12,7 +12,8 @@
     }
 
     function build() {
-        const W = window.innerWidth, H = window.innerHeight;
+        const W = crt.clientWidth;
+        const H = Math.max(crt.scrollHeight, window.innerHeight);
         const w = Math.round(W / 2), h = Math.round(H / 2); // 位移圖用一半解析度即可
 
         // 1) 算出每個像素要「從哪裡取樣」的位移量（單位：px）
