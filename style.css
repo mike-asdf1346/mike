@@ -1,4 +1,4 @@
-/* import some fonts */
+/* 這些是外部字體，留著備用 */
 @font-face {
 	font-family: lighton; 
 	src: url(/fonts/LIGHTON.woff); 
@@ -18,38 +18,47 @@
 	font-family: mod; 
 	src: url(/fonts/Modeseven-L3n5.ttf); 
 }
+/* --------------------- */
 
 @import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
+
+/* 全域屬性 */
 :root {
 	--font: 'Cascadia Code', 'Courier New', monospace;
 	--link-bg: #04020f;
 	--border: #fbf31c;
 
-	/* Glitch Colors - for chromatic aberration */
+	/* Glitch 效果的顏色 */
     --glitch-red: #ff4757;
     --glitch-cyan: #00d9ff;
 
-    /* Extended palette for variety */
+    /* 額外顏色 */
     --color-pink: #ff6b9d;
     --color-success: #00ff87;
     --color-warning: #fffa65;
 
-	/* photo-frame extend range */
+	/* 照片邊框的長度 */
 	--extend: -20px;
 }
 
+html { 
+	background: #000; 
+}
+
+/* 整體終端機 scanning 的效果 */
 body {
 	background-color: #000000;
 	background-image: radial-gradient(
-    rgba(54, 59, 24, 0.81), black 70%
-);
+    rgba(54, 59, 24, 0.81), black 70%);
 	height: 100vh;
-text-shadow: 0 0 5px var(--border);
-}
-
-/* terminal scanner lines */
-body {
+	text-shadow: 0 0 5px var(--border);
 	position: relative;
+
+	/* 原本的漸層搬到 #crt */
+    background: none;      
+    margin: 0;
+    height: 100vh;
+    text-shadow: 0 0 5px var(--border);
 }
 
 body::after {
@@ -152,13 +161,11 @@ body::after {
 	right: -15px;
 }
 
-.photo-frame:hover #userPhoto {
-	box-shadow: 0 0 17px rgba(223, 212, 101, 0.693);
-	filter: grayscale(0) contrast(1.2);
-}
-/* 頭貼 hover 時的動畫 */
+/* 頭貼 hover 時的動畫效果 */
 .photo-frame:hover #userPhoto {
 	animation: photo-glitch 0.4s steps(1) 1;
+	box-shadow: 0 0 17px rgba(223, 212, 101, 0.693);
+	filter: grayscale(0) contrast(1.2);
 }
 
 @keyframes photo-glitch {
@@ -171,15 +178,12 @@ body::after {
 
 /* 頭貼調整 */
 #userPhoto {
-	animation: frame-pulse 2.5s ease-in-out infinite;
-}
-
-#userPhoto {
 	margin: 0;
 	border: none;
 	position: relative;
 	filter: grayscale(0.3) contrast(1.1);
 	box-shadow: 0 0 10px rgba(255, 247, 2, 0.4);
+	animation: frame-pulse 2.5s ease-in-out infinite;
 }
 
 #userPhoto::before {
@@ -307,13 +311,6 @@ body::after {
 	animation: blink 0.8s steps(1) infinite;
 }
 
-#proker {
-	max-width: 300px;
-	width: auto;
-	display: grid;
-	margin: 27px auto;
-}
-
 .media {
 	/* background: var(--link-bg); */
 	width: 38px;
@@ -338,14 +335,7 @@ body::after {
 	font-size: 1rem;
 }
 
-html { background: #000; }
 
-body {
-    background: none;      /* 原本的漸層搬到 #crt */
-    margin: 0;
-    height: 100vh;
-    text-shadow: 0 0 5px var(--border);
-}
 
 #crt {
     position: fixed;
